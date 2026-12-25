@@ -34,6 +34,7 @@ npm install
 npm run serve    # Development with auth disabled
 npm run build    # Production build
 npm run lint     # run linting
+make check       # Clean install, lint without auto-fix, production build
 ```
 
 ## Environment Configuration
