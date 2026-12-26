@@ -1,17 +1,31 @@
-# demo-app
+<h1 align="center">demo-app</h1>
 
-A Vue 3 single-page app that signs in with Keycloak (OAuth 2.0 with PKCE) and lists todos from a protected API. It is the front end for [aws-infra-demo](https://github.com/mm-camelcase/aws-infra-demo).
+<p align="center">
+  <strong>Sign in with Keycloak, then list todos from a protected API.</strong><br>
+  A Vue 3 single-page app that uses OAuth 2.0 with PKCE. It is the front end for <a href="https://github.com/mm-camelcase/aws-infra-demo">aws-infra-demo</a>.
+</p>
 
-| | |
-| --- | --- |
-| **Status** | Hosted demo offline. Runs on your machine. |
-| **Stack** | Vue 3, Vuetify, Keycloak JS, static site on AWS S3 |
-| **Run it** | `npm install`, then `npm run serve` |
-| **Check it** | `make check` |
-| **For agents** | [`AGENTS.md`](AGENTS.md) |
-| **Licence** | [MIT](LICENSE) |
+<p align="center">
+  <img alt="Vue" src="https://img.shields.io/badge/Vue-4FC08D?logo=vuedotjs&logoColor=white">
+  <img alt="Vuetify" src="https://img.shields.io/badge/Vuetify-1867C0?logo=vuetify&logoColor=white">
+  <img alt="Keycloak" src="https://img.shields.io/badge/Keycloak-4D4D4D?logo=keycloak&logoColor=white">
+</p>
 
-<img src="src/assets/app.gif" alt="Recording of the app: sign in on the Keycloak page, press Get Todos, a table of five tasks appears, then log out" width="600">
+<p align="center">
+  <a href="#run-it">Run it</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="AGENTS.md">For agents</a>
+</p>
+
+**Status:** the hosted demo is offline. The app runs on your machine. See [Limits](#limits).
+
+**Stack:** Vue 3, Vuetify, Keycloak JS, static site on AWS S3.
+
+<p align="center">
+  <img src="src/assets/app.gif" alt="Recording of the app: sign in on the Keycloak page, press Get Todos, a table of five tasks appears, then log out" width="600">
+</p>
 
 ## What it shows
 
