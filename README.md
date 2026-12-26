@@ -1,58 +1,54 @@
-# demo-app
+<h1 align="center">demo-app</h1>
 
-Front end for [aws-infra-demo](https://github.com/mm-camelcase/aws-infra-demo).
+<p align="center">
+  <strong>Sign in with Keycloak, then list todos from a protected API.</strong><br>
+  A Vue 3 single-page app that uses OAuth 2.0 with PKCE. It is the front end for <a href="https://github.com/mm-camelcase/aws-infra-demo">aws-infra-demo</a>.
+</p>
 
-A Vue.js single-page application demonstrating secure authentication with Keycloak and modern frontend development practices.
+<p align="center">
+  <img alt="Vue" src="https://img.shields.io/badge/Vue-4FC08D?logo=vuedotjs&logoColor=white">
+  <img alt="Vuetify" src="https://img.shields.io/badge/Vuetify-1867C0?logo=vuetify&logoColor=white">
+  <img alt="Keycloak" src="https://img.shields.io/badge/Keycloak-4D4D4D?logo=keycloak&logoColor=white">
+</p>
 
-The hosted demo is offline.
+<p align="center">
+  <a href="#run-it">Run it</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="AGENTS.md">For agents</a>
+</p>
 
-<img src="src/assets/app.gif" alt="Recording of the app: sign in on the Keycloak page, press Get Todos, a table of five tasks appears, then log out" width="600"/>
+**Status:** the hosted demo is offline. The app runs on your machine. See [Limits](#limits).
 
-## Features
+**Stack:** Vue 3, Vuetify, Keycloak JS, static site on AWS S3.
 
-- **🔐 Secure Authentication**: OAuth 2.0 + PKCE via Keycloak
-- **⚡ Modern Stack**: Vue 3, Vuetify Material Design
-- **🛠️ Developer Experience**: Auth toggle for development mode
+<p align="center">
+  <img src="src/assets/app.gif" alt="Recording of the app: sign in on the Keycloak page, press Get Todos, a table of five tasks appears, then log out" width="600">
+</p>
 
-## Tech Stack
+## What it shows
 
-- Vue 3 with Composition API
-- Vuetify Material Design components
-- Keycloak JS with PKCE authentication
-- Deployed as static site to AWS S3
+- **Sign-in with PKCE.** Keycloak JS runs the OAuth 2.0 authorisation code flow with PKCE, which stops an intercepted authorisation code from being used. The settings are in [`src/keycloak.js`](src/keycloak.js).
+- **One protected API call.** [`TodoList.vue`](src/components/TodoList.vue) sends the access token as a bearer token. The token is refreshed automatically.
+- **A switch for local work.** `VUE_APP_AUTH_ENABLED=false` swaps Keycloak for a mock user, so the app runs with no identity server.
 
-## Related Projects
-
-- **Backend API**: [todo-service](https://github.com/mm-camelcase/todo-service) - Spring Boot REST API
-- **Infrastructure**: [aws-infra-demo](https://github.com/mm-camelcase/aws-infra-demo) - AWS infrastructure and deployment
-- **Keycloak Setup**: [Keycloak configuration guide](https://github.com/mm-camelcase/aws-infra-demo/tree/main/docs/05-keycloak-init) - Complete setup instructions
-
-## Setup
+## Run it
 
 ```bash
 npm install
-npm run serve    # Development with auth disabled
-npm run build    # Production build
-npm run lint     # run linting
-make check       # Clean install, lint without auto-fix, production build
+npm run serve
 ```
 
-## Environment Configuration
+> [!NOTE]
+> Open the URL it prints. Sign-in is off and a mock user is signed in.
 
-**Development** (`.env.development`):
 ```bash
-VUE_APP_AUTH_ENABLED=false
+npm run build    # production build, output in dist/
+npm run lint     # lint, and fix what it can
 ```
 
-**Production** (`.env.production`):
-```bash
-VUE_APP_AUTH_ENABLED=true
-VUE_APP_API_URL=https://api.camelcase.club/internal/api/todos
-```
-
-The Keycloak URL, realm and client are set in `src/keycloak.js`.
-
-## Authentication Flow
+## How it works
 
 ```mermaid
 sequenceDiagram
@@ -71,8 +67,37 @@ sequenceDiagram
     G-->>B: Todo list
 ```
 
-- **Development**: Authentication disabled for rapid development
-- **Production**: Full OAuth 2.0 + PKCE flow via Keycloak
-- **Security**: PKCE prevents authorization code interception attacks
-- **Token Management**: Automatic token refresh
+## Configuration
 
+| File | Setting | Value |
+| --- | --- | --- |
+| `.env.development` | `VUE_APP_AUTH_ENABLED` | `false` |
+| `.env.production` | `VUE_APP_AUTH_ENABLED` | `true` |
+| `.env.production` | `VUE_APP_API_URL` | `https://api.camelcase.club/internal/api/todos` |
+
+The Keycloak URL, realm and client are set in `src/keycloak.js`.
+
+## Limits
+
+- The hosted demo is offline, so the production sign-in cannot be tried without your own Keycloak.
+- There are no tests yet.
+
+## Work on it
+
+```bash
+make check
+```
+
+`make check` does a clean install, lints without auto-fix and makes the production build.
+
+Coding agents: read [`AGENTS.md`](AGENTS.md) first. It has the commands, the layering rules and the limits for this repo.
+
+## Related
+
+- [todo-service](https://github.com/mm-camelcase/todo-service): the Spring Boot API this app calls.
+- [aws-infra-demo](https://github.com/mm-camelcase/aws-infra-demo): the AWS infrastructure and the deployment.
+- [Keycloak configuration guide](https://github.com/mm-camelcase/aws-infra-demo/tree/main/docs/05-keycloak-init): how the realm and client are set up.
+
+## Licence
+
+[MIT](LICENSE)
