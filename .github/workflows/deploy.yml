@@ -11,8 +11,20 @@ env:
   bucket_name: 'demo-cc-infra-demo-app'
 
 jobs:
+  approval:
+    # The deploy waits here until the repo owner approves it.
+    # The "demo" environment in this repo's settings names the owner as the only approver.
+    runs-on: ubuntu-latest
+    environment:
+      name: demo
+    permissions: {}
+    steps:
+      - name: Await manual approval
+        run: echo "Approved. The deploy can start."
+
   deploy:
     runs-on: ubuntu-latest
+    needs: approval  # Runs only once the approval job has passed
     permissions:
       id-token: write
       contents: read
