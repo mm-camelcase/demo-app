@@ -30,7 +30,7 @@
 ## What it shows
 
 - **Sign-in with PKCE.** Keycloak JS runs the OAuth 2.0 authorisation code flow with PKCE, which stops an intercepted authorisation code from being used. The settings are in [`src/keycloak.js`](src/keycloak.js).
-- **One protected API call.** [`TodoList.vue`](src/components/TodoList.vue) sends the access token as a bearer token. The token is refreshed automatically.
+- **One protected API call.** [`todos.js`](src/api/todos.js) sends the access token as a bearer token. The token is refreshed automatically.
 - **A switch for local work.** `VUE_APP_AUTH_ENABLED=false` swaps Keycloak for a mock user, so the app runs with no identity server.
 
 ## Run it
@@ -80,7 +80,7 @@ The Keycloak URL, realm and client are set in `src/keycloak.js`.
 ## Limits
 
 - The hosted demo is offline, so the production sign-in cannot be tried without your own Keycloak.
-- There are no tests yet.
+- The tests cover only the todo request.
 
 ## Work on it
 
@@ -88,7 +88,7 @@ The Keycloak URL, realm and client are set in `src/keycloak.js`.
 make check
 ```
 
-`make check` does a clean install, lints without auto-fix and makes the production build.
+`make check` does a clean install, lints without auto-fix, runs the tests and makes the production build.
 
 Coding agents: read [`AGENTS.md`](AGENTS.md) first. It has the commands, the layering rules and the limits for this repo.
 
