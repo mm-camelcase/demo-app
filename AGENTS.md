@@ -10,7 +10,7 @@ A small Vue 3 and Vuetify single-page app. It signs a user in with Keycloak and 
 - Lint only: `npm run lint -- --no-fix`. Without `--no-fix`, `npm run lint` rewrites source files to fix what it can.
 - Build only: `npm run build`. The output goes to `dist/`.
 - Tests only: `npm test`. It uses the test runner built into Node.
-- Node: the deploy workflow builds with Node 18. `make check` passes on Node 20.
+- Node: the deploy workflow builds with Node 24. `make check` passes on Node 20 and 24.
 
 ## Layering
 
