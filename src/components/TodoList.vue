@@ -61,6 +61,7 @@
 <script>
 import { inject, ref } from "vue";
 import axios from "axios";
+import { getTodos } from "../api/todos.js";
 
 export default {
   name: "TodoList",
@@ -87,16 +88,11 @@ export default {
         //const apiUrl = process.env.VUE_APP_API_URL;
 
         // API request with token
-        const response = await axios.get(
+        todos.value = await getTodos(
+          axios,
           process.env.VUE_APP_API_URL,
-          {
-            headers: {
-              Authorization: `Bearer ${keycloak.token}`,
-              Accept: "*/*",
-            },
-          }
+          keycloak.token
         );
-        todos.value = response.data;
       } catch (err) {
         error.value = "Failed to fetch todos. Please try again later.";
         console.error(err);

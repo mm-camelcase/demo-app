@@ -4,19 +4,19 @@ A small Vue 3 and Vuetify single-page app. It signs a user in with Keycloak and 
 
 ## Commands
 
-- Check everything: `make check`. It runs `npm ci`, the linter without auto-fix, and the production build.
+- Check everything: `make check`. It runs `npm ci`, the linter without auto-fix, the tests, and the production build.
 - Install packages: `npm ci`
 - Run locally: `npm run serve`, then open the URL it prints (http://localhost:8080/ when that port is free). Login is off and a mock user is signed in.
 - Lint only: `npm run lint -- --no-fix`. Without `--no-fix`, `npm run lint` rewrites source files to fix what it can.
 - Build only: `npm run build`. The output goes to `dist/`.
-- There are no tests yet, so there is no command to run one.
+- Tests only: `npm test`. It uses the test runner built into Node.
 - Node: the deploy workflow builds with Node 18. `make check` passes on Node 20.
 
 ## Layering
 
-- Allowed direction: `src/main.js` -> `src/router` -> `src/views` -> `src/components`. A component never imports a view or the router.
+- Allowed direction: `src/main.js` -> `src/router` -> `src/views` -> `src/components` -> `src/api`. A component never imports a view or the router.
 - `src/keycloak.js` imports nothing else in this repo. Only `src/main.js` imports it. Views and components get it with `inject("keycloak")`.
-- The one API call is in `src/components/TodoList.vue`. There is no separate API module.
+- The one API call is in `src/api/todos.js`. It is given its HTTP client, URL and token, and imports nothing else in this repo. `src/api/package.json` lets Node load these files as ES modules.
 - New code goes in the layer that owns the job. No source file over 400 lines.
 - Checked by: review. There is no layering test yet.
 
@@ -40,7 +40,7 @@ A small Vue 3 and Vuetify single-page app. It signs a user in with Keycloak and 
 - `.env`, `.env.development` and `.env.production` are tracked and public. Vue CLI puts `VUE_APP_*` values into the built JavaScript, which any visitor can read. Never put a secret in them.
 - This app runs in the browser, so it cannot keep a secret. Never add a client secret or an API key anywhere in this repo. The Keycloak URL, realm and client ID in `src/keycloak.js` are public values.
 - `.env.production` keeps `VUE_APP_AUTH_ENABLED=true`. The value `false` swaps Keycloak for a mock user and is for local work only.
-- There is no test runner yet. Adding one means a new dependency, so ask first.
+- Tests use the runner built into Node and sit next to the code as `*.test.js`. They cover only `src/api`.
 
 ## Done means
 
