@@ -15,11 +15,11 @@
   <a href="#run-it">Run it</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#configuration">Configuration</a> ·
-  <a href="#limits">Limits</a> ·
+  <a href="#scope">Scope</a> ·
   <a href="AGENTS.md">For agents</a>
 </p>
 
-**Status:** the hosted demo is offline. The app runs on your machine. See [Limits](#limits).
+**Status:** working demo. The app runs on your machine, with a mock user or with your own Keycloak.
 
 **Stack:** Vue 3, Vuetify, Keycloak JS, static site on AWS S3.
 
@@ -77,10 +77,11 @@ sequenceDiagram
 
 The Keycloak URL, realm and client are set in `src/keycloak.js`.
 
-## Limits
+## Scope
 
-- The hosted demo is offline, so the production sign-in cannot be tried without your own Keycloak.
-- The tests cover only the todo request.
+- **One sign-in and one protected call.** Keycloak sign-in with PKCE, then the list of todos from the API.
+- **Two ways to run it.** With `VUE_APP_AUTH_ENABLED=false` it uses a mock user and needs no identity server. For the real sign-in, point it at your own Keycloak.
+- **Tests for the todo request.**
 
 ## Work on it
 
